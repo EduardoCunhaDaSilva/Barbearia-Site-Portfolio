@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seu Nonato Barbearia</title>
+<meta name="description" content="Corte, barba e navalha com hora marcada. Escolha o serviço, o barbeiro e o horário em menos de um minuto.">
+<meta name="theme-color" content="#0b1a15">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1a15'/><path d='M5 20 27 9v6L9 24z' fill='%23f1eadc'/><circle cx='8' cy='21' r='2' fill='%23e07b35'/></svg>">
+<link rel="preload" href="fontes/Anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#inicio">Seu Nonato</a>
+  <nav aria-label="Principal"><a href="#ritual">O ritual</a><a href="#servicos">Serviços</a><a href="#equipe">Barbeiros</a><a href="#visita">Onde fica</a></nav>
+  <a class="btn" href="#agendar">Agendar</a>
+</header>
+<main>
+<section class="palco" id="inicio">
+  <div class="tela">
+    <div class="salao"><img src="img/sala.webp" alt="Cadeira de couro costurado em um salão escuro, com prateleiras iluminadas ao fundo"><div><h2>Sente. O resto é com a gente.</h2><a class="btn" href="#agendar">Reservar a cadeira</a></div></div>
+    <div class="capa baixo" aria-hidden="true"><p class="h1"><span>No fio</span> <span>da navalha</span></p></div>
+    <div class="capa cima"><h1><span>No fio</span> <span>da navalha</span></h1></div>
+    <i class="risco"></i>
+    <canvas id="navalha" aria-hidden="true"></canvas>
+    <div class="capa extras"><div class="extra"><p>Barbearia de cadeira de couro, toalha quente e lâmina de verdade. Hora marcada, sem fila.</p><a class="btn" href="#agendar">Escolher meu horário</a></div><p class="extra dica">Role para abrir a navalha</p></div>
+  </div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="trilho">
+    <header><h2>Uma hora só sua</h2><p>O celular fica no bolso. São quatro etapas, sempre na mesma ordem, sem correria entre um cliente e outro.</p></header>
+    <figure class="larga"><div><img src="img/conversa.webp" alt="Barbeiro ajusta o corte de um cliente sob a luz baixa" loading="lazy"></div><figcaption><h3>A conversa</h3><p>Antes da tesoura, entendemos seu rosto, seu cabelo e sua rotina.</p></figcaption></figure>
+    <figure><div><img src="img/tesoura.webp" alt="Barbeiro de boné concentrado no corte com tesoura" loading="lazy"></div><figcaption><h3>A tesoura</h3><p>Corte mecha por mecha, que continua bonito depois de crescer.</p></figcaption></figure>
+    <figure class="larga"><div><img src="img/navalha.webp" alt="Mãos tatuadas fazem a barba de um cliente com navalha" loading="lazy"></div><figcaption><h3>A navalha</h3><p>Toalha quente, espuma no pincel e lâmina nova para cada cliente.</p></figcaption></figure>
+    <figure><div><img src="img/fio.webp" alt="Máquina acerta o contorno da testa de um cliente" loading="lazy"></div><figcaption><h3>O acabamento</h3><p>Contorno limpo, nuca alinhada e um último olhar no espelho.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="vitrine" aria-hidden="true"><img src="img/corte.webp" alt="" loading="lazy"><img src="img/pigmentacao.webp" alt="" loading="lazy"><img src="img/barba.webp" alt="" loading="lazy"><img src="img/infantil.webp" alt="" loading="lazy"><img src="img/sobrancelha.webp" alt="" loading="lazy"><img src="img/hidratacao.webp" alt="" loading="lazy"></div>
+  <div class="menu"><h2 class="sobe">Serviços</h2>
+  <ul class="lista">
+    <li class="on"><button data-svc="corte"><b>Corte</b><span>45 min</span><i>R$ 50</i></button></li>
+    <li><button data-svc="barba"><b>Barba</b><span>30 min</span><i>R$ 40</i></button></li>
+    <li><button data-svc="pigmentacao"><b>Pigmentação</b><span>30 min</span><i>R$ 45</i></button></li>
+    <li><button data-svc="infantil"><b>Infantil</b><span>45 min</span><i>R$ 45</i></button></li>
+    <li><button data-svc="sobrancelha"><b>Sobrancelha</b><span>15 min</span><i>R$ 20</i></button></li>
+    <li><button data-svc="hidratacao"><b>Hidratação</b><span>30 min</span><i>R$ 35</i></button></li>
+  </ul><p>Toque em um serviço para agendar. Corte e barba juntos saem R$ 10 mais baratos.</p></div>
+</section>
+
+<section class="equipe" id="equipe"><h2 class="sobe">Três mãos firmes</h2><div id="team"></div></section>
+
+<section class="agenda" id="agendar">
+  <h2 class="sobe">Reserve a cadeira</h2>
+  <div id="ok" class="ticket" tabindex="-1" hidden></div>
+  <form id="form" novalidate>
+    <div class="passos">
+      <fieldset><legend>O que vai ser?</legend><div id="svc" class="svc"></div></fieldset>
+      <fieldset><legend>Com quem?</legend><div id="who" class="fila"></div></fieldset>
+      <fieldset><legend>Que dia?</legend><div id="days" class="dias"></div></fieldset>
+      <fieldset><legend>Que horas?</legend><div id="slots" class="horas" aria-live="polite"></div></fieldset>
+    </div>
+    <aside>
+      <h3>Seu horário</h3><dl id="sum"></dl>
+      <label for="nome">Seu nome</label><input id="nome" autocomplete="name">
+      <label for="fone">WhatsApp</label><input id="fone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 90000-0000">
+      <p id="err" role="alert"></p><button class="btn">Confirmar horário</button>
+      <p class="nota">Você paga na barbearia, depois do atendimento.</p>
+    </aside>
+  </form>
+</section>
+
+<section class="visita" id="visita">
+  <img src="img/noite.webp" alt="Cliente na cadeira sob luminárias verdes, à noite" loading="lazy">
+  <div><h2 class="sobe">A luz fica acesa até as oito</h2><p>Rua das Navalhas, 128<br>Vila Exemplo, São Paulo</p><table id="hours"><caption>Horário de funcionamento</caption><tbody></tbody></table></div>
+</section>
+</main>
+<footer><p>Projeto conceito para portfólio. Barbearia, equipe, endereço e agenda são fictícios. Fotos ilustrativas do Unsplash.</p><a class="gigante" href="#inicio">Seu Nonato</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
